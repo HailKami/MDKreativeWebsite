@@ -1224,6 +1224,36 @@
                     </a>
                 </div>
             </div>
+            <div class="music-video-item fade-in">
+                <a href="https://www.youtube.com/watch?v=RfAVeiqlQZU" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                    <div class="video-container">
+                        <img src="https://i.ytimg.com/vi/RfAVeiqlQZU/hqdefault.jpg" alt="Music Video Thumbnail" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/RfAVeiqlQZU/sddefault.jpg'; this.onerror=null; this.src='https://i.ytimg.com/vi/RfAVeiqlQZU/mqdefault.jpg'">
+                        <div class="video-play-button"></div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <div class="artist">Artist Name</div>
+                    <div class="song">Song Title</div>
+                    <a href="https://www.youtube.com/watch?v=RfAVeiqlQZU" target="_blank" rel="noopener noreferrer" class="watch-link">
+                        Watch on YouTube →
+                    </a>
+                </div>
+            </div>
+            <div class="music-video-item fade-in">
+                <a href="https://www.youtube.com/watch?v=5MZJ63U0eBI" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                    <div class="video-container">
+                        <img src="https://i.ytimg.com/vi/5MZJ63U0eBI/hqdefault.jpg" alt="Music Video Thumbnail" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/5MZJ63U0eBI/sddefault.jpg'; this.onerror=null; this.src='https://i.ytimg.com/vi/5MZJ63U0eBI/mqdefault.jpg'">
+                        <div class="video-play-button"></div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <div class="artist">Artist Name</div>
+                    <div class="song">Song Title</div>
+                    <a href="https://www.youtube.com/watch?v=5MZJ63U0eBI" target="_blank" rel="noopener noreferrer" class="watch-link">
+                        Watch on YouTube →
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1588,10 +1618,12 @@
             }
         }
 
-        // Fetch info for both videos when page loads
+        // Fetch info for all videos when page loads
         window.addEventListener('DOMContentLoaded', () => {
             fetchVideoInfo('pmDYj3YRrnE', 0);
             fetchVideoInfo('8IUg_8TBXGQ', 1);
+            fetchVideoInfo('RfAVeiqlQZU', 2);
+            fetchVideoInfo('5MZJ63U0eBI', 3);
         });
     </script>
 </body>
