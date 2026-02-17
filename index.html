@@ -1552,6 +1552,7 @@
                 
                 const titleLower = title.toLowerCase();
                 const hasRico = titleLower.includes('rico') || titleLower.includes('dehmenace');
+                const hasCraft = titleLower.includes('craft');
                 
                 // Try to parse common formats
                 if (title.includes(' - ')) {
@@ -1563,6 +1564,12 @@
                     } else if (parts[1].toLowerCase().includes('rico') || parts[1].toLowerCase().includes('dehmenace')) {
                         // Artist is in second part
                         artist = parts[1].trim();
+                        song = parts[0].trim();
+                    } else if (parts[0].toLowerCase().includes('craft') || parts[0].toLowerCase().includes('mafia')) {
+                        artist = 'CRAFT MAFIA';
+                        song = parts[1].trim();
+                    } else if (parts[1].toLowerCase().includes('craft') || parts[1].toLowerCase().includes('mafia')) {
+                        artist = 'CRAFT MAFIA';
                         song = parts[0].trim();
                     } else {
                         // Default: first part is artist if it's shorter or has common artist patterns
@@ -1577,32 +1584,50 @@
                     } else if (parts[1].toLowerCase().includes('rico') || parts[1].toLowerCase().includes('dehmenace')) {
                         artist = parts[1].trim();
                         song = parts[0].trim();
+                    } else if (parts[0].toLowerCase().includes('craft') || parts[0].toLowerCase().includes('mafia')) {
+                        artist = 'CRAFT MAFIA';
+                        song = parts[1].trim();
+                    } else if (parts[1].toLowerCase().includes('craft') || parts[1].toLowerCase().includes('mafia')) {
+                        artist = 'CRAFT MAFIA';
+                        song = parts[0].trim();
                     } else {
                         artist = parts[0].trim();
                         song = parts[1].trim();
                     }
-                } else {
-                    // If no separator, check if title contains artist name
-                    if (hasRico) {
-                        // Try to extract "Rico Dehmenace" from title
-                        const ricoMatch = title.match(/rico\s+dehmenace/i);
-                        if (ricoMatch) {
-                            artist = 'Rico Dehmenace';
-                            song = title.replace(/rico\s+dehmenace/gi, '').trim().replace(/^[-–]\s*/, '').trim();
-                            if (!song) song = title;
-                        } else {
-                            artist = 'Rico Dehmenace';
-                            song = title;
-                        }
                     } else {
-                        song = title;
-                        artist = '';
+                        // If no separator, check if title contains artist name
+                        if (hasRico) {
+                            // Try to extract "Rico Dehmenace" from title
+                            const ricoMatch = title.match(/rico\s+dehmenace/i);
+                            if (ricoMatch) {
+                                artist = 'Rico Dehmenace';
+                                song = title.replace(/rico\s+dehmenace/gi, '').trim().replace(/^[-–]\s*/, '').trim();
+                                if (!song) song = title;
+                            } else {
+                                artist = 'Rico Dehmenace';
+                                song = title;
+                            }
+                        } else if (hasCraft) {
+                            // Check for CRAFT MAFIA
+                            artist = 'CRAFT MAFIA';
+                            // Remove "Official Music Video" and similar text, keep the song title
+                            song = title.replace(/\(official music video\)/gi, '').trim();
+                            if (!song || song === title) {
+                                // If title is just "THAT'S CRAFT" or similar, use that as song
+                                song = title.replace(/\(.*?\)/g, '').trim();
+                            }
+                        } else {
+                            song = title;
+                            artist = '';
+                        }
                     }
-                }
                 
                 // Clean up artist name - capitalize properly
                 if (artist.toLowerCase().includes('rico')) {
                     artist = 'Rico Dehmenace';
+                }
+                if (artist.toLowerCase().includes('craft')) {
+                    artist = 'CRAFT MAFIA';
                 }
                 
                 // Update the DOM
