@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Kreative - Professional Videography & Photography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --black: #000000;
+            --gray-light: #f5f5f5;
+            --gray-medium: #999999;
+            --gray-dark: #333333;
+        }
+
+        [data-theme="dark"] {
+            --white: #1a1a1a;
+            --black: #ffffff;
+            --gray-light: #2a2a2a;
+            --gray-medium: #888888;
+            --gray-dark: #cccccc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] nav {
+            background: rgba(26, 26, 26, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--black);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--gray-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
+            margin-left: 40px;
+        }
+
+        [data-theme="dark"] .dark-mode-toggle {
+            background: var(--gray-dark);
+            border-color: var(--white);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: var(--black);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        [data-theme="dark"] .toggle-slider {
+            left: 32px;
+            background: var(--white);
+        }
+
+        .toggle-labels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            pointer-events: none;
+            color: var(--black);
+        }
+
+        [data-theme="dark"] .toggle-labels {
+            color: var(--white);
+        }
+
+        .toggle-labels span {
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        [data-theme="dark"] .toggle-labels span:first-child {
+            opacity: 0.5;
+        }
+
+        [data-theme="dark"] .toggle-labels span:last-child {
+            opacity: 1;
+        }
+
+        [data-theme="light"] .toggle-labels span:first-child {
+            opacity: 1;
+        }
+
+        [data-theme="light"] .toggle-labels span:last-child {
+            opacity: 0.5;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+            transition: background 0.3s ease;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(16px, 2vw, 24px);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray-medium);
+            margin-bottom: 40px;
+            transition: color 0.3s ease;
+        }
+
+        .hero .description {
+            font-size: clamp(14px, 1.5vw, 18px);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            color: var(--gray-dark);
+            line-height: 1.8;
+        }
+
+        /* Cinematic Background Elements */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.05) 100%);
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .cta-button {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        [data-theme="dark"] .cta-button:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray-medium);
+            margin-bottom: 60px;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            background: var(--gray-light);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+        }
+
+        /* Model Banners */
+        .model-banners {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .model-banner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: var(--gray-light);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .model-banner:hover {
+            transform: scale(1.01);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .model-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.5s ease;
+        }
+
+        .model-banner[data-gallery="red-locs"] img {
+            object-position: center 10%;
+        }
+
+        .model-banner[data-gallery="pink"] img {
+            object-position: center 25%;
+        }
+
+        .model-banner:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .model-banner:hover .banner-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+        }
+
+        .banner-info h3 {
+            color: var(--white);
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .banner-info p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-weight: 300;
+        }
+
+        .portfolio-info h3 {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-info p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        [data-theme="dark"] .lightbox {
+            background-color: rgba(0, 0, 0, 0.98);
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            object-position: center 30%;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--white);
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            z-index: 2001;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .lightbox-close:hover {
+            opacity: 0.7;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--white);
+            font-size: 30px;
+            font-weight: 300;
+            cursor: pointer;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 2001;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox-prev {
+            left: 30px;
+        }
+
+        .lightbox-next {
+            right: 30px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--gray-dark);
+            font-weight: 300;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: var(--gray-light);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px 80px;
+            margin-top: 80px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card {
+            text-align: left;
+            padding: 0;
+            background: transparent;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 30px;
+        }
+
+        [data-theme="dark"] .service-card {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            border-bottom-color: rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="dark"] .service-card:hover {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--black);
+            letter-spacing: -0.5px;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            color: var(--gray-dark);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Music Videos Section */
+        .music-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .music-video-item {
+            text-align: left;
+        }
+
+        .video-container {
+            position: relative;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            background: var(--gray-light);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: scale(1.02);
+        }
+
+        .video-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .video-container:hover .video-play-button {
+            background: rgba(255, 0, 0, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 24px solid white;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            margin-left: 4px;
+        }
+
+        .video-info .artist {
+            font-size: 16px;
+            color: var(--gray-medium);
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .video-info .song {
+            font-size: 20px;
+            color: var(--black);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .video-info .watch-link {
+            font-size: 14px;
+            color: var(--gray-medium);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .video-info .watch-link:hover {
+            color: var(--black);
+        }
+
+        [data-theme="dark"] .video-info .watch-link:hover {
+            color: var(--white);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-item {
+            padding: 30px;
+        }
+
+        .contact-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--gray-medium);
+        }
+
+        .contact-item a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--gray-medium);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 50px 30px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0a0a;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .dark-mode-toggle {
+                margin-left: 20px;
+                width: 50px;
+                height: 26px;
+            }
+
+            .toggle-slider {
+                width: 18px;
+                height: 18px;
+            }
+
+            [data-theme="dark"] .toggle-slider {
+                left: 28px;
+            }
+
+            .toggle-labels {
+                font-size: 8px;
+                padding: 0 6px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .model-banner {
+                height: 200px;
+            }
+
+            .banner-overlay {
+                padding: 0 30px;
+            }
+
+            .banner-info h3 {
+                font-size: 24px;
+            }
+
+            .banner-info p {
+                font-size: 14px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .music-videos-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .video-play-button {
+                width: 60px;
+                height: 60px;
+            }
+
+            .video-play-button::after {
+                border-left-width: 18px;
+                border-top-width: 11px;
+                border-bottom-width: 11px;
+            }
+
+            .lightbox-nav {
+                font-size: 24px;
+                padding: 15px;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+
+            .lightbox-close {
+                top: 10px;
+                right: 15px;
+                font-size: 30px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .lightbox-content {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">MD KREATIVE</div>
+        <div style="display: flex; align-items: center;">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#music-videos">Music Videos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="dark-mode-toggle" id="darkModeToggle">
+                <div class="toggle-slider"></div>
+                <div class="toggle-labels">
+                    <span>Light</span>
+                    <span>Dark</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Background Audio -->
+    <audio id="backgroundAudio" autoplay loop>
+        <source src="MD.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Capturing Life's<br>Cinematic Moments</h1>
+            <p class="subtitle">Professional Videography & Photography</p>
+            <p class="description">We transform your vision into stunning visual stories. From weddings to corporate events, we capture every moment with cinematic precision and artistic flair.</p>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <p class="section-subtitle">Our Work</p>
+        <h2 class="section-title">Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074074.jpg">
+                <img src="Wedding Photos/P0074074.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Elegant & Timeless</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074085.jpg">
+                <img src="Wedding Photos/P0074085.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Capturing Moments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074091.jpg">
+                <img src="Wedding Photos/P0074091.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Beautiful Memories</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074412.jpg">
+                <img src="Wedding Photos/P0074412.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Cinematic Style</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074416.jpg">
+                <img src="Wedding Photos/P0074416.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Artistic Vision</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074442.jpg">
+                <img src="Wedding Photos/P0074442.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Emotional Storytelling</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074448.jpg">
+                <img src="Wedding Photos/P0074448.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Professional Excellence</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" data-image="Wedding Photos/P0074455.jpg">
+                <img src="Wedding Photos/P0074455.jpg" alt="Wedding Photography">
+                <div class="portfolio-overlay">
+                    <div class="portfolio-info">
+                        <h3>Wedding Photography</h3>
+                        <p>Unforgettable Moments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coki Beach Models Section -->
+    <section id="coki-models" style="background: var(--gray-light); transition: background 0.3s ease;">
+        <p class="section-subtitle">Beach Photography</p>
+        <h2 class="section-title">Coki Beach Models</h2>
+        <div class="model-banners">
+            <div class="model-banner fade-in" data-gallery="afro">
+                <img src="coki models/afro/618501287_891194210304682_845948769773407381_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Natural Beauty & Elegance</p>
+                    </div>
+                </div>
+            </div>
+            <div class="model-banner fade-in" data-gallery="brown">
+                <img src="coki models/miss in brown/617521763_888801477210622_2884105992957188004_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Sunset Glow</p>
+                    </div>
+                </div>
+            </div>
+            <div class="model-banner fade-in" data-gallery="green">
+                <img src="coki models/miss in green/616561078_890459553711481_9127204500747159840_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Tropical Vibes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="model-banner fade-in" data-gallery="pink">
+                <img src="coki models/miss in pink/617661098_888800090544094_3767369374162635129_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Vibrant & Bold</p>
+                    </div>
+                </div>
+            </div>
+            <div class="model-banner fade-in" data-gallery="white-pink">
+                <img src="coki models/miss in white an pink/618842079_889620957128674_310942028253933220_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Soft & Serene</p>
+                    </div>
+                </div>
+            </div>
+            <div class="model-banner fade-in" data-gallery="red-locs">
+                <img src="coki models/Red locs/617076122_886820860742017_4785010764182436276_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Stunning & Confident</p>
+                    </div>
+                </div>
+            </div>
+            <div class="model-banner fade-in" data-gallery="twins">
+                <img src="coki models/twins/618352189_889621263795310_240252475161128984_n.jpg" alt="Model Photography">
+                <div class="banner-overlay">
+                    <div class="banner-info">
+                        <h3>Beach Portrait Series</h3>
+                        <p>Dynamic Duo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <p class="section-subtitle">Who We Are</p>
+        <h2 class="section-title">About</h2>
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p>MD Kreative is a premier videography and photography studio dedicated to capturing life's most precious moments with cinematic excellence.</p>
+                <p>With years of experience in the industry, we specialize in creating visually stunning content that tells your story in the most compelling way possible.</p>
+                <p>Our passion for visual storytelling drives us to deliver exceptional results for every project, whether it's a intimate wedding, corporate event, or creative production.</p>
+            </div>
+            <div class="about-image">
+                <img src="Mali.jpg" alt="About Us">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <p class="section-subtitle">What We Offer</p>
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <h3>Wedding Videography</h3>
+                <p>Capture your special day with cinematic elegance. We create beautiful wedding films that you'll treasure forever.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h3>Event Photography</h3>
+                <p>Professional event coverage that captures every important moment with style and precision.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h3>Corporate Video</h3>
+                <p>Engaging corporate videos that effectively communicate your brand message and values.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h3>Music Videos</h3>
+                <p>Creative and visually striking music videos that bring your sound to life.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h3>Documentary</h3>
+                <p>Authentic storytelling through documentary filmmaking that resonates with audiences.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h3>Brand Content</h3>
+                <p>Compelling visual content that elevates your brand and connects with your audience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Videos Section -->
+    <section id="music-videos" style="background: var(--gray-light); transition: background 0.3s ease;">
+        <p class="section-subtitle">Our Work</p>
+        <h2 class="section-title">Music Videos</h2>
+        <div class="music-videos-grid">
+            <div class="music-video-item fade-in">
+                <a href="https://www.youtube.com/watch?v=pmDYj3YRrnE" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                    <div class="video-container">
+                        <img src="https://i.ytimg.com/vi/pmDYj3YRrnE/hqdefault.jpg" alt="Music Video Thumbnail" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/pmDYj3YRrnE/sddefault.jpg'; this.onerror=null; this.src='https://i.ytimg.com/vi/pmDYj3YRrnE/mqdefault.jpg'">
+                        <div class="video-play-button"></div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <div class="artist">Artist Name</div>
+                    <div class="song">Song Title</div>
+                    <a href="https://www.youtube.com/watch?v=pmDYj3YRrnE" target="_blank" rel="noopener noreferrer" class="watch-link">
+                        Watch on YouTube →
+                    </a>
+                </div>
+            </div>
+            <div class="music-video-item fade-in">
+                <a href="https://www.youtube.com/watch?v=8IUg_8TBXGQ" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                    <div class="video-container">
+                        <img src="https://i.ytimg.com/vi/8IUg_8TBXGQ/hqdefault.jpg" alt="Music Video Thumbnail" onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/8IUg_8TBXGQ/sddefault.jpg'; this.onerror=null; this.src='https://i.ytimg.com/vi/8IUg_8TBXGQ/mqdefault.jpg'">
+                        <div class="video-play-button"></div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <div class="artist">Artist Name</div>
+                    <div class="song">Song Title</div>
+                    <a href="https://www.youtube.com/watch?v=8IUg_8TBXGQ" target="_blank" rel="noopener noreferrer" class="watch-link">
+                        Watch on YouTube →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <p class="section-subtitle">Let's Connect</p>
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-content fade-in">
+            <p style="font-size: 18px; margin-bottom: 40px; color: var(--gray-dark);">Ready to bring your vision to life? Get in touch with us today.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <a href="mailto:maliquedaniel16@gmail.com">maliquedaniel16@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <a href="tel:3406421399">(340) 642-1399</a>
+                </div>
+                <div class="contact-item">
+                    <h3>Location</h3>
+                    <p>Available Worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">MD KREATIVE</div>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#music-videos">Music Videos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MD Kreative. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <span class="lightbox-nav lightbox-prev" id="lightboxPrev">&#8249;</span>
+        <span class="lightbox-nav lightbox-next" id="lightboxNext">&#8250;</span>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Portfolio Image">
+        </div>
+    </div>
+
+    <script>
+        // Background Audio Autoplay
+        const backgroundAudio = document.getElementById('backgroundAudio');
+        
+        // Try to play audio on page load
+        if (backgroundAudio) {
+            backgroundAudio.volume = 0.5; // Set volume to 50%
+            
+            const playAudio = () => {
+                backgroundAudio.play().catch(error => {
+                    console.log('Autoplay blocked, will play on user interaction');
+                });
+            };
+            
+            // Try to play immediately
+            playAudio();
+            
+            // If autoplay is blocked, play on first user interaction
+            document.addEventListener('click', () => {
+                playAudio();
+            }, { once: true });
+            
+            document.addEventListener('scroll', () => {
+                playAudio();
+            }, { once: true });
+        }
+
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+        } else {
+            html.setAttribute('data-theme', 'light');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Lightbox functionality
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        let currentImageIndex = 0;
+        let images = [];
+        let currentGallery = '';
+
+        // Model galleries with all photos and captions
+        const modelGalleries = {
+            'afro': [
+                { src: 'coki models/afro/618501287_891194210304682_845948769773407381_n.jpg', caption: 'Natural Beauty - Beach Portrait' },
+                { src: 'coki models/afro/619382613_891076240316479_147595002420215798_n.jpg', caption: 'Confident Pose - Ocean Background' },
+                { src: 'coki models/afro/619503931_891194136971356_5044787431284509228_n.jpg', caption: 'Elegant Stance - Tropical Setting' },
+                { src: 'coki models/afro/621590717_891076266983143_4709309314143225509_n.jpg', caption: 'Stunning Profile - Beach Vibes' },
+                { src: 'coki models/afro/621645710_891076103649826_7468465763645536725_n.jpg', caption: 'Natural Light - Coki Beach' },
+                { src: 'coki models/afro/621796907_891076156983154_4922244363394397269_n.jpg', caption: 'Portrait Perfection - Ocean View' },
+                { src: 'coki models/afro/621801991_891076310316472_2512607922194432287_n.jpg', caption: 'Beach Elegance - Final Shot' }
+            ],
+            'brown': [
+                { src: 'coki models/miss in brown/617521763_888801477210622_2884105992957188004_n.jpg', caption: 'Sunset Glow - Beach Portrait' },
+                { src: 'coki models/miss in brown/618382817_888801497210620_8582318186920349669_n.jpg', caption: 'Golden Hour - Natural Beauty' },
+                { src: 'coki models/miss in brown/618506089_888801517210618_2543888527686089535_n.jpg', caption: 'Tropical Elegance - Ocean View' }
+            ],
+            'green': [
+                { src: 'coki models/miss in green/616561078_890459553711481_9127204500747159840_n.jpg', caption: 'Tropical Vibes - Beach Portrait' },
+                { src: 'coki models/miss in green/616790452_890459490378154_7613045490927914195_n.jpg', caption: 'Natural Beauty - Ocean Background' },
+                { src: 'coki models/miss in green/618087866_890459407044829_9096975179409258932_n.jpg', caption: 'Stunning Pose - Coki Beach' },
+                { src: 'coki models/miss in green/618365535_890459517044818_1723284038364607978_n.jpg', caption: 'Elegant Stance - Tropical Setting' },
+                { src: 'coki models/miss in green/619453874_890459373711499_2754090805990468778_n.jpg', caption: 'Beach Portrait - Final Shot' }
+            ],
+            'pink': [
+                { src: 'coki models/miss in pink/617661098_888800090544094_3767369374162635129_n.jpg', caption: 'Vibrant & Bold - Beach Portrait' },
+                { src: 'coki models/miss in pink/617852348_888800297210740_4399636833362756918_n.jpg', caption: 'Natural Light - Ocean View' },
+                { src: 'coki models/miss in pink/617865690_888800057210764_2812069703781509110_n.jpg', caption: 'Confident Pose - Coki Beach' },
+                { src: 'coki models/miss in pink/618069315_888800250544078_4481114623393363582_n.jpg', caption: 'Stunning Profile - Beach Vibes' },
+                { src: 'coki models/miss in pink/618280485_888800270544076_3709506502358794264_n.jpg', caption: 'Portrait Perfection - Tropical Setting' },
+                { src: 'coki models/miss in pink/618363275_888800397210730_2504090037842082966_n.jpg', caption: 'Beach Elegance - Ocean Background' },
+                { src: 'coki models/miss in pink/619247506_888800373877399_6638029908618217556_n.jpg', caption: 'Natural Beauty - Final Shot' },
+                { src: 'coki models/miss in pink/619269127_888800070544096_5792785025501581776_n.jpg', caption: 'Golden Hour - Beach Portrait' }
+            ],
+            'white-pink': [
+                { src: 'coki models/miss in white an pink/618842079_889620957128674_310942028253933220_n.jpg', caption: 'Soft & Serene - Beach Portrait' },
+                { src: 'coki models/miss in white an pink/619205911_889620837128686_59327197227782895_n.jpg', caption: 'Elegant Pose - Ocean View' },
+                { src: 'coki models/miss in white an pink/619337324_889620857128684_7931261813424254357_n.jpg', caption: 'Natural Light - Coki Beach' },
+                { src: 'coki models/miss in white an pink/619398277_889620953795341_4916573404468491494_n.jpg', caption: 'Beach Portrait - Final Shot' }
+            ],
+            'red-locs': [
+                { src: 'coki models/Red locs/617076122_886820860742017_4785010764182436276_n.jpg', caption: 'Stunning & Confident - Beach Portrait' },
+                { src: 'coki models/Red locs/617606082_886820884075348_630719074764814675_n.jpg', caption: 'Natural Beauty - Ocean Background' },
+                { src: 'coki models/Red locs/618039564_886820900742013_8623572533634991729_n.jpg', caption: 'Portrait Perfection - Tropical Setting' },
+                { src: 'coki models/Red locs/618185519_886821060741997_3704321459235474452_n.jpg', caption: 'Beach Elegance - Final Shot' }
+            ],
+            'twins': [
+                { src: 'coki models/twins/618352189_889621263795310_240252475161128984_n.jpg', caption: 'Dynamic Duo - Beach Portrait' },
+                { src: 'coki models/twins/619394424_889621277128642_5868050511610476939_n.jpg', caption: 'Twin Elegance - Ocean View' }
+            ]
+        };
+
+        // Open lightbox on portfolio item click
+        portfolioItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentGallery = 'portfolio';
+                images = Array.from(portfolioItems).map(i => ({ src: i.getAttribute('data-image'), caption: '' }));
+                currentImageIndex = index;
+                openLightbox();
+            });
+        });
+
+        // Open lightbox on model banner click
+        const modelBanners = document.querySelectorAll('.model-banner');
+        modelBanners.forEach((banner) => {
+            banner.addEventListener('click', () => {
+                const gallery = banner.getAttribute('data-gallery');
+                currentGallery = gallery;
+                images = modelGalleries[gallery] || [];
+                currentImageIndex = 0;
+                openLightbox();
+            });
+        });
+
+        function openLightbox() {
+            if (images.length > 0) {
+                lightboxImage.src = images[currentImageIndex].src;
+                lightboxImage.alt = images[currentImageIndex].caption || 'Portfolio Image';
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showNextImage() {
+            if (images.length > 0) {
+                currentImageIndex = (currentImageIndex + 1) % images.length;
+                lightboxImage.src = images[currentImageIndex].src;
+                lightboxImage.alt = images[currentImageIndex].caption || 'Portfolio Image';
+            }
+        }
+
+        function showPrevImage() {
+            if (images.length > 0) {
+                currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                lightboxImage.src = images[currentImageIndex].src;
+                lightboxImage.alt = images[currentImageIndex].caption || 'Portfolio Image';
+            }
+        }
+
+        // Event listeners
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', showNextImage);
+        lightboxPrev.addEventListener('click', showPrevImage);
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowRight') {
+                    showNextImage();
+                } else if (e.key === 'ArrowLeft') {
+                    showPrevImage();
+                }
+            }
+        });
+
+        // Fetch YouTube video titles
+        async function fetchVideoInfo(videoId, elementIndex) {
+            try {
+                const response = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
+                const data = await response.json();
+                const title = data.title;
+                
+                // Parse title - format is typically "Artist Name - Song Title" or "Song Title - Artist Name"
+                let artist = '';
+                let song = '';
+                
+                const titleLower = title.toLowerCase();
+                const hasRico = titleLower.includes('rico') || titleLower.includes('dehmenace');
+                
+                // Try to parse common formats
+                if (title.includes(' - ')) {
+                    const parts = title.split(' - ');
+                    // Check if first part contains "Rico" or common artist indicators
+                    if (parts[0].toLowerCase().includes('rico') || parts[0].toLowerCase().includes('dehmenace')) {
+                        artist = parts[0].trim();
+                        song = parts[1].trim();
+                    } else if (parts[1].toLowerCase().includes('rico') || parts[1].toLowerCase().includes('dehmenace')) {
+                        // Artist is in second part
+                        artist = parts[1].trim();
+                        song = parts[0].trim();
+                    } else {
+                        // Default: first part is artist if it's shorter or has common artist patterns
+                        artist = parts[0].trim();
+                        song = parts[1].trim();
+                    }
+                } else if (title.includes(' – ')) {
+                    const parts = title.split(' – ');
+                    if (parts[0].toLowerCase().includes('rico') || parts[0].toLowerCase().includes('dehmenace')) {
+                        artist = parts[0].trim();
+                        song = parts[1].trim();
+                    } else if (parts[1].toLowerCase().includes('rico') || parts[1].toLowerCase().includes('dehmenace')) {
+                        artist = parts[1].trim();
+                        song = parts[0].trim();
+                    } else {
+                        artist = parts[0].trim();
+                        song = parts[1].trim();
+                    }
+                } else {
+                    // If no separator, check if title contains artist name
+                    if (hasRico) {
+                        // Try to extract "Rico Dehmenace" from title
+                        const ricoMatch = title.match(/rico\s+dehmenace/i);
+                        if (ricoMatch) {
+                            artist = 'Rico Dehmenace';
+                            song = title.replace(/rico\s+dehmenace/gi, '').trim().replace(/^[-–]\s*/, '').trim();
+                            if (!song) song = title;
+                        } else {
+                            artist = 'Rico Dehmenace';
+                            song = title;
+                        }
+                    } else {
+                        song = title;
+                        artist = '';
+                    }
+                }
+                
+                // Clean up artist name - capitalize properly
+                if (artist.toLowerCase().includes('rico')) {
+                    artist = 'Rico Dehmenace';
+                }
+                
+                // Update the DOM
+                const videoItems = document.querySelectorAll('.music-video-item');
+                if (videoItems[elementIndex]) {
+                    const artistElement = videoItems[elementIndex].querySelector('.artist');
+                    const songElement = videoItems[elementIndex].querySelector('.song');
+                    if (artistElement) artistElement.textContent = artist || 'Unknown Artist';
+                    if (songElement) songElement.textContent = song || title;
+                }
+            } catch (error) {
+                console.error('Error fetching video info:', error);
+            }
+        }
+
+        // Fetch info for both videos when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchVideoInfo('pmDYj3YRrnE', 0);
+            fetchVideoInfo('8IUg_8TBXGQ', 1);
+        });
+    </script>
+</body>
+</html>
+
