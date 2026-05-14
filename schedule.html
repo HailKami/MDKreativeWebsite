@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualeyes Videography - Course Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --black: #000000;
+            --gray-light: #f5f5f5;
+            --gray-medium: #999999;
+            --gray-dark: #333333;
+            --accent: #1a1a2e;
+            --week1: #0f3460;
+            --week1-light: #e8eef6;
+            --week2: #16213e;
+            --week2-light: #e6ebf4;
+            --week3: #1a1a2e;
+            --week3-light: #e8e8ee;
+            --week4: #0a0a23;
+            --week4-light: #e6e6ed;
+        }
+
+        [data-theme="dark"] {
+            --white: #1a1a1a;
+            --black: #ffffff;
+            --gray-light: #2a2a2a;
+            --gray-medium: #888888;
+            --gray-dark: #cccccc;
+            --week1-light: #1a2a3e;
+            --week2-light: #1a2235;
+            --week3-light: #1e1e2e;
+            --week4-light: #141428;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] nav {
+            background: rgba(26, 26, 26, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--gray-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
+            margin-left: 40px;
+        }
+
+        [data-theme="dark"] .dark-mode-toggle {
+            background: var(--gray-dark);
+            border-color: var(--white);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: var(--black);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .toggle-slider {
+            left: 32px;
+            background: var(--white);
+        }
+
+        .toggle-labels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            pointer-events: none;
+            color: var(--black);
+        }
+
+        [data-theme="dark"] .toggle-labels {
+            color: var(--white);
+        }
+
+        .toggle-labels span {
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        [data-theme="dark"] .toggle-labels span:first-child {
+            opacity: 0.5;
+        }
+
+        [data-theme="dark"] .toggle-labels span:last-child {
+            opacity: 1;
+        }
+
+        [data-theme="light"] .toggle-labels span:first-child {
+            opacity: 1;
+        }
+
+        [data-theme="light"] .toggle-labels span:last-child {
+            opacity: 0.5;
+        }
+
+        /* Hero Header */
+        .page-header {
+            padding: 160px 50px 80px;
+            text-align: center;
+            background: var(--white);
+            transition: background 0.3s ease;
+        }
+
+        .page-header .overline {
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gray-medium);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .page-header .tagline {
+            font-size: clamp(14px, 1.5vw, 18px);
+            font-weight: 300;
+            max-width: 640px;
+            margin: 0 auto;
+            color: var(--gray-dark);
+            line-height: 1.7;
+        }
+
+        /* Week Section */
+        .week-section {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 30px;
+        }
+
+        .week-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 8px;
+        }
+
+        .week-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .week-header .line {
+            flex: 1;
+            height: 1px;
+            background: var(--black);
+            opacity: 0.15;
+        }
+
+        .week-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .week-focus {
+            font-size: 15px;
+            color: var(--gray-medium);
+            margin-bottom: 28px;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        /* Schedule Grid */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .day-card {
+            background: var(--gray-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .day-card:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .day-card-header {
+            padding: 16px 20px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .week-1 .day-card-header { background: var(--week1); }
+        .week-2 .day-card-header { background: var(--week2); }
+        .week-3 .day-card-header { background: var(--week3); }
+        .week-4 .day-card-header { background: var(--week4); }
+
+        .day-label {
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .time-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .day-card-body {
+            padding: 20px;
+        }
+
+        .activity-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            color: var(--black);
+        }
+
+        .activity-description {
+            font-size: 13px;
+            color: var(--gray-medium);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .duration-tag {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .week-1 .duration-tag { background: var(--week1-light); color: var(--week1); }
+        .week-2 .duration-tag { background: var(--week2-light); color: var(--week2); }
+        .week-3 .duration-tag { background: var(--week3-light); color: var(--week3); }
+        .week-4 .duration-tag { background: var(--week4-light); color: var(--week4); }
+
+        [data-theme="dark"] .week-1 .duration-tag,
+        [data-theme="dark"] .week-2 .duration-tag,
+        [data-theme="dark"] .week-3 .duration-tag,
+        [data-theme="dark"] .week-4 .duration-tag {
+            color: #aabbdd;
+        }
+
+        /* Phase Labels */
+        .phase-label {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .week-1 .phase-label { background: var(--week1); color: #ffffff; }
+        .week-2 .phase-label { background: var(--week2); color: #ffffff; }
+        .week-3 .phase-label { background: var(--week3); color: #ffffff; }
+        .week-4 .phase-label { background: var(--week4); color: #ffffff; }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 40px 50px 20px;
+            text-align: center;
+            transition: background 0.3s ease;
+            margin-top: 40px;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0a0a;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print styles */
+        @media print {
+            nav, .dark-mode-toggle { display: none; }
+            .page-header { padding-top: 20px; }
+            .day-card { break-inside: avoid; }
+            .week-section { break-inside: avoid; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .dark-mode-toggle {
+                margin-left: 20px;
+                width: 50px;
+                height: 26px;
+            }
+
+            .toggle-slider {
+                width: 18px;
+                height: 18px;
+            }
+
+            [data-theme="dark"] .toggle-slider {
+                left: 28px;
+            }
+
+            .toggle-labels {
+                font-size: 8px;
+                padding: 0 6px;
+            }
+
+            .page-header {
+                padding: 120px 20px 50px;
+            }
+
+            .week-section {
+                padding: 0 16px;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="index.html" class="logo">MD KREATIVE</a>
+        <div style="display: flex; align-items: center;">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="schedule.html" style="opacity: 0.6;">Schedule</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="dark-mode-toggle" id="darkModeToggle">
+                <div class="toggle-slider"></div>
+                <div class="toggle-labels">
+                    <span>Light</span>
+                    <span>Dark</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <p class="overline">Life Skills &amp; Career Exploration</p>
+        <h1>Visualeyes Videography</h1>
+        <p class="tagline">A 4-week immersive course covering pre-production through final delivery. Each session is 1 hour, 4 days per week.</p>
+    </div>
+
+    <!-- Week 1 -->
+    <div class="week-section fade-in">
+        <div class="week-header">
+            <span class="week-number">Week 1</span>
+            <span class="line"></span>
+        </div>
+        <h2 class="week-title">Foundations &amp; The "Eye"</h2>
+        <span class="phase-label week-1">Pre-Production</span>
+        <p class="week-focus">Focus: Mastering the gear and planning the vision.</p>
+        <div class="schedule-grid week-1">
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 1</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Camera Anatomy &amp; Manual Settings</div>
+                    <div class="activity-description">Understanding ISO, Shutter Speed, and Aperture (The Exposure Triangle).</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 2</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">The Art of Composition</div>
+                    <div class="activity-description">Rule of thirds, leading lines, head room, and lens focal lengths (wide vs. tight).</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 3</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Storyboarding &amp; Scripting</div>
+                    <div class="activity-description">Creating a shot list and planning the visual "story" before hitting record.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 4</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Audio Fundamentals</div>
+                    <div class="activity-description">Introduction to external mics (Lavalier vs. Shotgun) and monitoring sound levels.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 2 -->
+    <div class="week-section fade-in">
+        <div class="week-header">
+            <span class="week-number">Week 2</span>
+            <span class="line"></span>
+        </div>
+        <h2 class="week-title">Painting with Light</h2>
+        <span class="phase-label week-2">Production Phase I</span>
+        <p class="week-focus">Focus: Controlling the environment and movement.</p>
+        <div class="schedule-grid week-2">
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 1</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">3-Point Lighting</div>
+                    <div class="activity-description">Mastering Key, Fill, and Backlights for interviews and cinematic looks.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 2</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Natural Light &amp; Modifiers</div>
+                    <div class="activity-description">Using diffusers, reflectors, and "Golden Hour" to your advantage.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 3</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Movement &amp; Stabilization</div>
+                    <div class="activity-description">Handheld techniques, gimbals, sliders, and "motivated" camera movement.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 4</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">The Interview Set-Up</div>
+                    <div class="activity-description">A practical lab combining lighting, audio, and framing for a professional sit-down shoot.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 3 -->
+    <div class="week-section fade-in">
+        <div class="week-header">
+            <span class="week-number">Week 3</span>
+            <span class="line"></span>
+        </div>
+        <h2 class="week-title">The Edit</h2>
+        <span class="phase-label week-3">Post-Production</span>
+        <p class="week-focus">Focus: Organizing footage and building the sequence.</p>
+        <div class="schedule-grid week-3">
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 1</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Workflow &amp; Logging</div>
+                    <div class="activity-description">Importing, organizing folders, and the "Rough Cut" (stringing together the best takes).</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 2</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Pacing &amp; Rhythm</div>
+                    <div class="activity-description">Cutting to music, J-cuts, L-cuts, and managing the "flow" of a scene.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 3</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">B-Roll &amp; Overlays</div>
+                    <div class="activity-description">Using secondary footage to hide cuts and add visual depth.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 4</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Sound Design</div>
+                    <div class="activity-description">Adding sound effects (Foley), ambient room tone, and balancing music under dialogue.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 4 -->
+    <div class="week-section fade-in">
+        <div class="week-header">
+            <span class="week-number">Week 4</span>
+            <span class="line"></span>
+        </div>
+        <h2 class="week-title">The Final Polish</h2>
+        <span class="phase-label week-4">Mastery &amp; Delivery</span>
+        <p class="week-focus">Focus: Professional finishing and portfolio work.</p>
+        <div class="schedule-grid week-4">
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 1</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Color Correction vs. Grading</div>
+                    <div class="activity-description">Fixing white balance/exposure and applying a creative "look" (LUTs).</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 2</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Titles &amp; Basic Motion Graphics</div>
+                    <div class="activity-description">Lower thirds, intro/outro cards, and simple text animations.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 3</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Exporting &amp; Distribution</div>
+                    <div class="activity-description">Choosing the right codecs (H.264 vs. ProRes) and settings for YouTube/Instagram/Client.</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-card-header">
+                    <span class="day-label">Day 4</span>
+                    <span class="time-badge">10:00 - 11:00 AM</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="activity-title">Final Project Showcase</div>
+                    <div class="activity-description">Peer review, feedback session, and "The Business of Video" (pricing/contracts).</div>
+                    <span class="duration-tag">1 Hour</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">MD KREATIVE</div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MD Kreative. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+
+        darkModeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme');
+            const next = theme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Fade in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
